@@ -1,0 +1,50 @@
+# ==========================================================================
+# MOOVAN — deploy the static site to GitHub Pages
+# --------------------------------------------------------------------------
+# Triggers:
+#   • every push to `main`
+#   • manual runs (Actions → Deploy to GitHub Pages → Run workflow)
+# The site is pure HTML/CSS/JS — no build step, the repository root is
+# uploaded as-is and served by GitHub Pages.
+# ==========================================================================
+
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Least-privilege permissions for the official Pages actions
+permissions:
+  contents: read      # check out the repository
+  pages: write        # publish the Pages deployment
+  id-token: write     # provenance token used by deploy-pages
+
+# Never let two deployments race each other; queue instead of cancelling
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Upload & deploy
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload static site artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: . # repository root — no build output directory
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
