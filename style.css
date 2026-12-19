@@ -249,10 +249,14 @@ h1 {
     box-shadow: 0 10px 30px -12px rgba(220, 39, 67, 0.55);
 }
 
+/* گرادیان رنگین‌کمانی از پالت رسمی آیکون روبیکا
+   (کهربایی→نارنجی→قرمز→بنفش→آبی→فیروزه‌ای→سبز) */
 .btn-rubika:hover {
-    background: #35ac9d;
-    border-color: #35ac9d;
-    box-shadow: 0 10px 30px -12px rgba(53, 172, 157, 0.55);
+    background: linear-gradient(45deg,
+        #f0a818, #d86000, #d84848, #783078, #483078,
+        #006090, #30a890, #78a818, #a8c000);
+    border-color: transparent;
+    box-shadow: 0 10px 30px -12px rgba(120, 48, 120, 0.5);
 }
 
 /* فوکوس صفحه‌کلید — قابل مشاهده روی پس‌زمینه تیره */
