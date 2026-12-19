@@ -2,8 +2,8 @@
 
 The official digital entrance to **MOOVAN (مووان)** — a premium, static
 social-redirect page in a warm dark style matching the MOOVAN logo:
-constellation particle background, glowing cursor light, spinning logo orbit
-rings, and social buttons that change to their app color on hover.
+constellation particle background, spinning logo orbit rings, and social
+buttons that change to their app color on hover.
 
 > **خودت رو پیدا کن**
 
@@ -73,8 +73,8 @@ python3 -m http.server 8080
   `#F2E6D3` cream + `#C08552` copper accents, glass card `rgba(30,25,20,.6)`
   with blur + noise texture.
 - Effects: canvas constellation particles (repel from pointer, copper links),
-  cursor-following warm glow, spinning logo orbit rings (cream/copper).
-  No 3D tilt and no magnetic/gradient hover effects — by request.
+  spinning logo orbit rings (cream/copper). No 3D tilt, no cursor-following
+  glow, and no magnetic/gradient hover effects — by request.
 - Button hover: each button turns into its app color — Telegram `#2AABEE`,
   Instagram brand gradient, Rubika `#35AC9D` (sampled from the official icon).
 - Typography: self-hosted **SD-Golpayegani Grunge** (display/title) +
