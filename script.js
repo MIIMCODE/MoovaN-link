@@ -20,7 +20,6 @@ document.addEventListener('DOMContentLoaded', () => {
     applyLink('btn-rubika', RUBIKA_URL);
 
     initParticles();
-    initGlow();
 });
 
 /* فقط لینک‌های معتبر http(s) اعمال می‌شوند تا غلط تایپی لینک خراب نسازد */
@@ -207,30 +206,3 @@ function initParticles() {
     else start();
 }
 
-/* ==========================================================================
-   ۲) لایه نورانی که موس/انگشت را دنبال می‌کند
-   ========================================================================== */
-function initGlow() {
-    const glow = document.getElementById('glow');
-    if (!glow) return;
-
-    window.addEventListener('mousemove', (e) => {
-        glow.style.transform = `translate(${e.clientX - 150}px, ${e.clientY - 150}px)`;
-    }, { passive: true });
-
-    window.addEventListener('mouseout', (e) => {
-        // خروج موس از پنجره → بازگشت نور به وسط صفحه (مقدار پیش‌فرض CSS)
-        if (!e.relatedTarget) glow.style.transform = '';
-    });
-
-    window.addEventListener('touchmove', (e) => {
-        if (e.touches.length > 0) {
-            glow.style.transform =
-                `translate(${e.touches[0].clientX - 150}px, ${e.touches[0].clientY - 150}px)`;
-        }
-    }, { passive: true });
-
-    window.addEventListener('touchend', () => {
-        glow.style.transform = ''; // بازگشت به وسط صفحه
-    });
-}
