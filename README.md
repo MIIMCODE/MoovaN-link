@@ -1,8 +1,8 @@
 # MoovaN-link
 
-The official digital entrance to **MOOVAN (مووان)** — a premium, fully static
-social-redirect page: dark editorial theme, Persian typography, and two large
-buttons that open the official channels.
+The official digital entrance to **MOOVAN (مووان)** — a premium, static
+social-redirect page in a dark TikTok-inspired style: constellation particle
+background, glowing cursor light, 3D tilt card, and magnetic social buttons.
 
 > **خودت رو پیدا کن**
 
@@ -15,17 +15,16 @@ buttons that open the official channels.
 ```
 /
 ├── index.html                  # page markup (lang=fa, dir=rtl)
-├── style.css                   # design system, animations, responsive rules
-├── script.js                   # ← channel URL configuration lives here
+├── style.css                   # design system, effects, responsive rules
+├── script.js                   # ← social URL configuration lives here
 ├── assets/
 │   ├── moovan-logo.png         # original MOOVAN logo (fallback)
-│   ├── moovan-logo.webp        # optimized logo (primary, 36 KB)
-│   ├── rubika-logo.svg         # Rubika mark, recolored to the MOOVAN palette
-│   ├── telegram-logo.svg       # Telegram mark, recolored to the MOOVAN palette
+│   ├── moovan-logo.webp        # optimized logo (primary, ~36 KB)
+│   ├── rubika-icon.svg         # official colorful Rubika hexagon
 │   ├── favicon.png             # browser tab icon
 │   ├── apple-touch-icon.png    # iOS home-screen icon
 │   ├── og-image.png            # Open Graph share image (1200×630)
-│   └── fonts/                  # self-hosted Vazirmatn woff2 subsets
+│   └── fonts/                  # self-hosted Lalezar + Vazirmatn woff2
 └── .github/
     └── workflows/
         └── deploy.yml          # GitHub Pages deployment
@@ -36,13 +35,19 @@ buttons that open the official channels.
 All destinations are configured in **one place** — the top of `script.js`:
 
 ```js
-const RUBIKA_URL   = "https://rubika.ir/moovanclub"; // ← کانال روبیکا
-const TELEGRAM_URL = "https://t.me/moovanclub";      // ← کانال تلگرام
+const TELEGRAM_URL  = "https://t.me/moovanclub";               // ← کانال تلگرام
+const INSTAGRAM_URL = "https://www.instagram.com/moovantext/";  // ← اینستاگرام
+const RUBIKA_URL    = "https://rubika.ir/moovanclub";          // ← روبیکا
 ```
 
 Change the values, commit, and push to `main` — the buttons update on the next
 deployment. (The `href` attributes in `index.html` mirror these defaults so the
 links also work if JavaScript is disabled.)
+
+> **Soroush Plus:** no public MOOVAN channel exists yet (`splus.ir/moovanclub`
+> and `splus.ir/moovantext` both return "لینک نامعتبر"), so the button is not
+> included. Once a channel is created, add a `.magnetic-btn` entry in
+> `index.html` and its URL constant in `script.js`.
 
 ## 🚀 Deployment
 
@@ -63,9 +68,12 @@ python3 -m http.server 8080
 
 ## 🎨 Design notes
 
-- Palette: `#0D0C0B` / `#15120F` backgrounds, `#201914` / `#2A211A` cards,
-  `#C6A77E` warm-beige accents, `#F0E6D8` text.
-- Typography: self-hosted **Vazirmatn** (300/400/500/700, arabic + latin
-  subsets) — works offline and where Google Fonts is unreachable.
-- Animations respect `prefers-reduced-motion`; touch targets are ≥ 56 px;
-  layout is mobile-first with RTL support throughout.
+- Palette: `#050505` background, `#00F2EA` cyan + `#FF0050` red accents,
+  glass card `rgba(20,20,20,.6)` with blur + noise texture.
+- Effects: canvas constellation particles (repel from pointer, red links),
+  cursor-following glow, 3D tilt card (desktop), magnetic buttons with
+  gradient sweeps, spinning logo orbit rings, haptic click feedback.
+- Typography: self-hosted **Lalezar** (display, OFL) + **Vazirmatn**
+  (body, OFL) — works offline and where Google Fonts is unreachable.
+- Accessibility: `lang="fa" dir="rtl"`, visible keyboard focus rings,
+  ≥48px touch targets, `prefers-reduced-motion` disables particles/tilt/spin.
