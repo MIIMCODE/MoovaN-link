@@ -81,6 +81,10 @@ python3 -m http.server 8080
   palette. Every gradient is sized 300% and gently pans across the button
   while hovered (shared `btn-float` keyframes, 6s ease-in-out alternate;
   no flashing, `prefers-reduced-motion` keeps them static).
+- Icon micro-motion on hover (transform-only, one-shot): the Telegram
+  plane noses up (lifts to −14°, settles at −6°), the Instagram camera
+  does a quick shutter jiggle, and the Rubika hexagon rotates 30°; each
+  eases back on hover exit. Reduced-motion users get static end poses.
 - Typography: self-hosted **SD-Golpayegani Grunge** (display/title) +
   **SD-Golpayegani Bold** (body, buttons, footer) as woff2 — works offline
   and where Google Fonts is unreachable.

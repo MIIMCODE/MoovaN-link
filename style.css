@@ -277,6 +277,46 @@ h1 {
     to { background-position: 100% 0%; }
 }
 
+/* میکروموشن آیکون‌ها در هاور — فقط transform، تک‌بار اجرا:
+   هواپیمای تلگرام سر بالا می‌زند، دوربین اینستاگرام تکان می‌خورد و
+   شش‌ضلعی روبیکا ۳۰° می‌چرخد؛ خروج از هاور با transition نرم برمی‌گردد.
+   با prefers-reduced-motion همان حالت‌های ثابت می‌مانند (بدون حرکت). */
+.btn-telegram > svg,
+.btn-instagram > svg,
+.btn-icon {
+    transition: transform 0.3s ease;
+}
+
+.btn-telegram:hover > svg {
+    animation: icon-plane 0.5s ease-out both;
+}
+
+.btn-instagram:hover > svg {
+    animation: icon-jiggle 0.55s ease-out both;
+}
+
+.btn-rubika:hover > .btn-icon {
+    animation: icon-hex 0.55s ease-out both;
+}
+
+@keyframes icon-plane {
+    0% { transform: rotate(0deg) translate(0, 0); }
+    45% { transform: rotate(-14deg) translate(2px, -3px); }
+    100% { transform: rotate(-6deg) translate(1px, -1.5px); }
+}
+
+@keyframes icon-jiggle {
+    0% { transform: rotate(0deg) scale(1); }
+    30% { transform: rotate(-8deg) scale(1.1); }
+    65% { transform: rotate(7deg) scale(1.05); }
+    100% { transform: rotate(0deg) scale(1); }
+}
+
+@keyframes icon-hex {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(30deg); }
+}
+
 /* فوکوس صفحه‌کلید — قابل مشاهده روی پس‌زمینه تیره */
 .social-btn:focus-visible {
     outline: 2px solid var(--primary-color);
