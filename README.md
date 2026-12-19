@@ -75,11 +75,12 @@ python3 -m http.server 8080
 - Effects: canvas constellation particles (repel from pointer, copper links),
   spinning logo orbit rings (cream/copper). No 3D tilt, no cursor-following
   glow, and no magnetic/gradient hover effects — by request.
-- Button hover: each button turns into its app color — Telegram `#2AABEE`,
-  Instagram brand gradient, Rubika rainbow gradient built from the official
-  icon's palette (amber/orange/red/purple/blue/teal/green) whose colors
-  gently **float** across the button while hovered (a 300% gradient panning
-  over 6s, `prefers-reduced-motion` keeps it static).
+- Button hover: each button turns into its app color with **floating**
+  colors — Telegram tonal blue gradient (the `#2AABEE` family), Instagram
+  brand gradient, Rubika rainbow gradient built from the official icon's
+  palette. Every gradient is sized 300% and gently pans across the button
+  while hovered (shared `btn-float` keyframes, 6s ease-in-out alternate;
+  no flashing, `prefers-reduced-motion` keeps them static).
 - Typography: self-hosted **SD-Golpayegani Grunge** (display/title) +
   **SD-Golpayegani Bold** (body, buttons, footer) as woff2 — works offline
   and where Google Fonts is unreachable.
