@@ -19,6 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
     applyLink('btn-instagram', INSTAGRAM_URL);
     applyLink('btn-rubika', RUBIKA_URL);
 
+    initClickBurst();
     initParticles();
 });
 
@@ -29,6 +30,54 @@ function applyLink(elementId, url) {
     if (typeof url === 'string' && /^https?:\/\//i.test(url.trim())) {
         el.href = url.trim();
     }
+}
+
+/* افکت کلیک — انفجار ستاره از محل کلیک (روی لینک‌ها و دکمه‌ها):
+   ۱۰ ستاره در حقه به بیرون پرتاب + یک ستاره درخشان وسط کلیک.
+   با prefers-reduced-motion اصلاً فعال نمی‌شود. */
+function initClickBurst() {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (reduceMotion.matches) return;
+
+    const STARS = 10;
+
+    document.addEventListener('click', (event) => {
+        const el = event.target;
+        const target = el && typeof el.closest === 'function' ? el.closest('a, button') : null;
+        if (!target) return;
+
+        let x = event.clientX;
+        let y = event.clientY;
+        if (event.detail === 0) {
+            // فعال‌سازی با کیبورد (Enter/Space) — وسط المان
+            const rect = target.getBoundingClientRect();
+            x = rect.left + rect.width / 2;
+            y = rect.top + rect.height / 2;
+        }
+
+        const host = document.createElement('span');
+        host.className = 'click-burst';
+        host.style.setProperty('--bx', x + 'px');
+        host.style.setProperty('--by', y + 'px');
+
+        const core = document.createElement('i');
+        core.className = 'burst-core';
+        host.appendChild(core);
+
+        for (let i = 0; i < STARS; i++) {
+            const star = document.createElement('i');
+            star.className = 'burst-star';
+            const angle = (i * 360) / STARS + (Math.random() * 16 - 8);
+            star.style.setProperty('--a', angle.toFixed(1) + 'deg');
+            star.style.setProperty('--r0', (12 + Math.random() * 6).toFixed(1) + 'px');
+            star.style.setProperty('--r1', (34 + Math.random() * 26).toFixed(1) + 'px');
+            star.style.animationDelay = (Math.random() * 90).toFixed(0) + 'ms';
+            host.appendChild(star);
+        }
+
+        document.body.appendChild(host);
+        window.setTimeout(() => host.remove(), 950);
+    });
 }
 
 /* ==========================================================================
