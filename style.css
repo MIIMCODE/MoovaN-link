@@ -236,36 +236,43 @@ h1 {
     transform: scale(0.97);
 }
 
-/* هاور: تغییر رنگ دکمه به رنگ اپلیکیشن مربوطه */
+/* هاور: رنگ اپلیکیشن مربوطه + شناوری رنگ‌ها
+   گرادیان هر دکمه ۳ برابر بزرگ‌تر از خود دکمه است و با انیمیشن
+   btn-float (۶ ثانیه، رفت و برگشت نرم) آرام روی آن می‌لغزد —
+   بدون چشمک‌زدن و با احترام به prefers-reduced-motion */
 .btn-telegram:hover {
-    background: #2aabee;
-    border-color: #2aabee;
+    background: linear-gradient(45deg,
+        #5ec8fa, #2aabee, #229ed9, #1c93c7, #2aabee);
+    background-size: 300% 300%;
+    background-position: 0% 100%;
+    animation: btn-float 6s ease-in-out infinite alternate;
+    border-color: transparent;
     box-shadow: 0 10px 30px -12px rgba(42, 171, 238, 0.55);
 }
 
 .btn-instagram:hover {
     background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    background-size: 300% 300%;
+    background-position: 0% 100%;
+    animation: btn-float 6s ease-in-out infinite alternate;
     border-color: transparent;
     box-shadow: 0 10px 30px -12px rgba(220, 39, 67, 0.55);
 }
 
 /* گرادیان رنگین‌کمانی از پالت رسمی آیکون روبیکا
-   (کهربایی→نارنجی→قرمز→بنفش→آبی→فیروزه‌ای→سبز)
-   شناوری رنگ‌ها: گرادیان ۳ برابر بزرگ‌تر از دکمه است و آرام روی آن
-   می‌لغزد (۶ ثانیه، رفت و برگشت نرم) — بدون چشمک‌زدن و با احترام به
-   prefers-reduced-motion */
+   (کهربایی→نارنجی→قرمز→بنفش→آبی→فیروزه‌ای→سبز) */
 .btn-rubika:hover {
     background: linear-gradient(45deg,
         #f0a818, #d86000, #d84848, #783078, #483078,
         #006090, #30a890, #78a818, #a8c000);
     background-size: 300% 300%;
     background-position: 0% 100%;
-    animation: rubika-float 6s ease-in-out infinite alternate;
+    animation: btn-float 6s ease-in-out infinite alternate;
     border-color: transparent;
     box-shadow: 0 10px 30px -12px rgba(120, 48, 120, 0.5);
 }
 
-@keyframes rubika-float {
+@keyframes btn-float {
     from { background-position: 0% 100%; }
     to { background-position: 100% 0%; }
 }
