@@ -85,6 +85,10 @@ python3 -m http.server 8080
   plane noses up (lifts to −14°, settles at −6°), the Instagram camera
   does a quick shutter jiggle, and the Rubika hexagon rotates 30°; each
   eases back on hover exit. Reduced-motion users get static end poses.
+- Click burst: pressing any link or button emits a small starburst from
+  the pointer — a ring of 10 cream sparkles flying outward plus a white
+  8-ray flash at the center (~0.6s, transform/opacity only, cleaned up
+  after play; skipped entirely under `prefers-reduced-motion`).
 - Typography: self-hosted **SD-Golpayegani Grunge** (display/title) +
   **SD-Golpayegani Bold** (body, buttons, footer) as woff2 — works offline
   and where Google Fonts is unreachable.
