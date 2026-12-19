@@ -16,7 +16,7 @@
     <!-- ============================= Icons ============================ -->
     <link rel="icon" type="image/png" href="assets/favicon.png">
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-    <meta name="theme-color" content="#050505">
+    <meta name="theme-color" content="#0a0806">
 
     <!-- ======================= Open Graph ============================= -->
     <meta property="og:type" content="website">
@@ -37,8 +37,8 @@
     <meta name="twitter:image" content="https://miimcode.github.io/MoovaN-link/assets/og-image.png">
 
     <!-- ================ Preload critical resources =================== -->
-    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/lalezar-arabic-400-normal.woff2" crossorigin>
-    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/vazirmatn-arabic-300-normal.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/sd-golpayegani-grunge.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/sd-golpayegani-bold.woff2" crossorigin>
     <link rel="preload" as="image" type="image/webp" href="assets/moovan-logo.webp">
 
     <!-- ============================ Styles ============================ -->
@@ -63,14 +63,14 @@
     <!-- بوم پس‌زمینه: ذرات کانالیزه با افکت دفع از موس/لمس -->
     <canvas id="canvas-bg" aria-hidden="true"></canvas>
 
-    <!-- لایه نورانی فیروزه‌ای که نشانگر را دنبال می‌کند (کلیپ‌شده در مرز صفحه) -->
+    <!-- لایه نورانی گرم که نشانگر را دنبال می‌کند (کلیپ‌شده در مرز صفحه) -->
     <div class="glow-clip" aria-hidden="true">
         <div class="glow-layer" id="glow"></div>
     </div>
 
     <main class="stage">
-        <!-- کارت اصلی شیشه‌ای با افکت تیلت سه‌بعدی (دسکتاپ) -->
-        <div class="main-container" id="tilt-card">
+        <!-- کارت اصلی شیشه‌ای (بدون افکت سه‌بعدی) -->
+        <div class="main-container">
 
             <div class="logo-section">
                 <div class="orbit" aria-hidden="true"></div>
@@ -90,7 +90,7 @@
 
             <!-- لینک شبکه‌های اجتماعی — مقادیر نهایی در script.js (بخش CONFIGURATION) -->
             <nav class="buttons-wrapper" aria-label="شبکه‌های اجتماعی مووان">
-                <a class="magnetic-btn btn-telegram"
+                <a class="social-btn btn-telegram"
                    id="btn-telegram"
                    href="https://t.me/moovanclub"
                    target="_blank" rel="noopener noreferrer"
@@ -99,7 +99,7 @@
                     <span>کانال تلگرام</span>
                 </a>
 
-                <a class="magnetic-btn btn-instagram"
+                <a class="social-btn btn-instagram"
                    id="btn-instagram"
                    href="https://www.instagram.com/moovantext/"
                    target="_blank" rel="noopener noreferrer"
@@ -108,7 +108,7 @@
                     <span>صفحه اینستاگرام</span>
                 </a>
 
-                <a class="magnetic-btn btn-rubika"
+                <a class="social-btn btn-rubika"
                    id="btn-rubika"
                    href="https://rubika.ir/moovanclub"
                    target="_blank" rel="noopener noreferrer"
