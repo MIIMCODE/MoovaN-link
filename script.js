@@ -21,8 +21,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     initParticles();
     initGlow();
-    initTilt();
-    initMagneticButtons();
 });
 
 /* فقط لینک‌های معتبر http(s) اعمال می‌شوند تا غلط تایپی لینک خراب نسازد */
@@ -36,9 +34,9 @@ function applyLink(elementId, url) {
 
 /* ==========================================================================
    ۱) سیستم ذرات کانالیزه (Constellation Particle System)
-   - ذرات فیروزه‌ای با خط اتصال به هم
+   - ذرات کرمی با خط اتصال به هم (رنگ لوگوی مووان)
    - دفع ذرات از موس/لمس
-   - خطوط قرمز از ذرات نزدیک به نشانگر
+   - خطوط مسی از ذرات نزدیک به نشانگر
    ========================================================================== */
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -61,7 +59,7 @@ function initParticles() {
     const PARTICLE_COUNT = 70;   // تعداد ذرات
     const LINK_DISTANCE = 100;   // فاصله اتصال بین ذرات
     const REPEL_RADIUS = 150;    // شعاع دفع از نشانگر
-    const POINTER_LINK = 150;    // فاصله خطوط قرمز به نشانگر
+    const POINTER_LINK = 150;    // فاصله خطوط مسی به نشانگر
 
     function resize() {
         dpr = Math.min(window.devicePixelRatio || 1, 2); // کارایی روی رتینا
@@ -106,7 +104,7 @@ function initParticles() {
         }
 
         draw() {
-            ctx.fillStyle = 'rgba(0, 242, 234, 0.5)';
+            ctx.fillStyle = 'rgba(242, 230, 211, 0.5)';
             ctx.beginPath();
             ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
             ctx.fill();
@@ -131,7 +129,7 @@ function initParticles() {
                 const distance = Math.sqrt(dx * dx + dy * dy);
                 if (distance < LINK_DISTANCE) {
                     ctx.beginPath();
-                    ctx.strokeStyle = `rgba(0, 242, 234, ${1 - distance / LINK_DISTANCE})`;
+                    ctx.strokeStyle = `rgba(242, 230, 211, ${1 - distance / LINK_DISTANCE})`;
                     ctx.lineWidth = 0.5;
                     ctx.moveTo(particles[i].x, particles[i].y);
                     ctx.lineTo(particles[j].x, particles[j].y);
@@ -139,14 +137,14 @@ function initParticles() {
                 }
             }
 
-            // خطوط قرمز از ذرات نزدیک به نشانگر
+            // خطوط مسی از ذرات نزدیک به نشانگر
             if (pointer.active && pointer.x !== null) {
                 const dx = particles[i].x - pointer.x;
                 const dy = particles[i].y - pointer.y;
                 const distance = Math.sqrt(dx * dx + dy * dy);
                 if (distance < POINTER_LINK) {
                     ctx.beginPath();
-                    ctx.strokeStyle = `rgba(255, 0, 80, ${1 - distance / POINTER_LINK})`;
+                    ctx.strokeStyle = `rgba(192, 133, 82, ${1 - distance / POINTER_LINK})`;
                     ctx.lineWidth = 0.8;
                     ctx.moveTo(particles[i].x, particles[i].y);
                     ctx.lineTo(pointer.x, pointer.y);
@@ -234,61 +232,5 @@ function initGlow() {
 
     window.addEventListener('touchend', () => {
         glow.style.transform = ''; // بازگشت به وسط صفحه
-    });
-}
-
-/* ==========================================================================
-   ۳) افکت سه‌بعدی تیلت کارت (فقط دسکتاپ با موس)
-   ========================================================================== */
-function initTilt() {
-    const card = document.getElementById('tilt-card');
-    if (!card) return;
-
-    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-    const reduced = prefersReducedMotion.matches;
-
-    if (!finePointer.matches || reduced) return;
-
-    document.addEventListener('mousemove', (e) => {
-        const xAxis = (window.innerWidth / 2 - e.pageX) / 25;
-        const yAxis = (window.innerHeight / 2 - e.pageY) / 25;
-        card.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
-    });
-
-    document.addEventListener('mouseleave', () => {
-        card.style.transform = 'rotateY(0deg) rotateX(0deg)';
-    });
-}
-
-/* ==========================================================================
-   ۴) دکمه‌های مغناطیسی + فیدبک لمسی
-   ========================================================================== */
-function initMagneticButtons() {
-    const buttons = document.querySelectorAll('.magnetic-btn');
-    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-
-    if (finePointer.matches && !prefersReducedMotion.matches) {
-        buttons.forEach((btn) => {
-            btn.addEventListener('mousemove', (e) => {
-                const rect = btn.getBoundingClientRect();
-                const x = e.clientX - rect.left - rect.width / 2;
-                const y = e.clientY - rect.top - rect.height / 2;
-                btn.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px) scale(1.05)`;
-            });
-            btn.addEventListener('mouseleave', () => {
-                btn.style.transform = 'translate(0, 0) scale(1)';
-            });
-        });
-    }
-
-    // لرزش گوشی هنگام کلیک + اسکوییز کوتاه
-    buttons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-            if (navigator.vibrate) navigator.vibrate(15);
-            if (finePointer.matches && !prefersReducedMotion.matches) {
-                btn.style.transform = 'translate(0, 0) scale(0.95)';
-                setTimeout(() => { btn.style.transform = 'translate(0, 0) scale(1)'; }, 150);
-            }
-        });
     });
 }

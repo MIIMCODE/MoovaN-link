@@ -1,8 +1,9 @@
 # MoovaN-link
 
 The official digital entrance to **MOOVAN (مووان)** — a premium, static
-social-redirect page in a dark TikTok-inspired style: constellation particle
-background, glowing cursor light, 3D tilt card, and magnetic social buttons.
+social-redirect page in a warm dark style matching the MOOVAN logo:
+constellation particle background, glowing cursor light, spinning logo orbit
+rings, and social buttons that change to their app color on hover.
 
 > **خودت رو پیدا کن**
 
@@ -20,11 +21,11 @@ background, glowing cursor light, 3D tilt card, and magnetic social buttons.
 ├── assets/
 │   ├── moovan-logo.png         # original MOOVAN logo (fallback)
 │   ├── moovan-logo.webp        # optimized logo (primary, ~36 KB)
-│   ├── rubika-icon.svg         # official colorful Rubika hexagon
+│   ├── rubika-icon.svg         # Rubika hexagon (user logo traced to SVG, white)
 │   ├── favicon.png             # browser tab icon
 │   ├── apple-touch-icon.png    # iOS home-screen icon
 │   ├── og-image.png            # Open Graph share image (1200×630)
-│   └── fonts/                  # self-hosted Lalezar + Vazirmatn woff2
+│   └── fonts/                  # self-hosted SD-Golpayegani Bold + Grunge woff2
 └── .github/
     └── workflows/
         └── deploy.yml          # GitHub Pages deployment
@@ -46,7 +47,7 @@ links also work if JavaScript is disabled.)
 
 > **Soroush Plus:** no public MOOVAN channel exists yet (`splus.ir/moovanclub`
 > and `splus.ir/moovantext` both return "لینک نامعتبر"), so the button is not
-> included. Once a channel is created, add a `.magnetic-btn` entry in
+> included. Once a channel is created, add a `.social-btn` entry in
 > `index.html` and its URL constant in `script.js`.
 
 ## 🚀 Deployment
@@ -68,12 +69,16 @@ python3 -m http.server 8080
 
 ## 🎨 Design notes
 
-- Palette: `#050505` background, `#00F2EA` cyan + `#FF0050` red accents,
-  glass card `rgba(20,20,20,.6)` with blur + noise texture.
-- Effects: canvas constellation particles (repel from pointer, red links),
-  cursor-following glow, 3D tilt card (desktop), magnetic buttons with
-  gradient sweeps, spinning logo orbit rings, haptic click feedback.
-- Typography: self-hosted **Lalezar** (display, OFL) + **Vazirmatn**
-  (body, OFL) — works offline and where Google Fonts is unreachable.
+- Palette (derived from the MOOVAN logo): `#0A0806` warm-black background,
+  `#F2E6D3` cream + `#C08552` copper accents, glass card `rgba(30,25,20,.6)`
+  with blur + noise texture.
+- Effects: canvas constellation particles (repel from pointer, copper links),
+  cursor-following warm glow, spinning logo orbit rings (cream/copper).
+  No 3D tilt and no magnetic/gradient hover effects — by request.
+- Button hover: each button turns into its app color — Telegram `#2AABEE`,
+  Instagram brand gradient, Rubika `#35AC9D` (sampled from the official icon).
+- Typography: self-hosted **SD-Golpayegani Grunge** (display/title) +
+  **SD-Golpayegani Bold** (body, buttons, footer) as woff2 — works offline
+  and where Google Fonts is unreachable.
 - Accessibility: `lang="fa" dir="rtl"`, visible keyboard focus rings,
-  ≥48px touch targets, `prefers-reduced-motion` disables particles/tilt/spin.
+  ≥48px touch targets, `prefers-reduced-motion` disables particles/spin.
