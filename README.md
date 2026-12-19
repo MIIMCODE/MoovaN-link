@@ -76,7 +76,8 @@ python3 -m http.server 8080
   spinning logo orbit rings (cream/copper). No 3D tilt, no cursor-following
   glow, and no magnetic/gradient hover effects — by request.
 - Button hover: each button turns into its app color — Telegram `#2AABEE`,
-  Instagram brand gradient, Rubika `#35AC9D` (sampled from the official icon).
+  Instagram brand gradient, Rubika rainbow gradient built from the official
+  icon's palette (amber/orange/red/purple/blue/teal/green).
 - Typography: self-hosted **SD-Golpayegani Grunge** (display/title) +
   **SD-Golpayegani Bold** (body, buttons, footer) as woff2 — works offline
   and where Google Fonts is unreachable.
