@@ -33,7 +33,7 @@ function applyLink(elementId, url) {
 }
 
 /* افکت کلیک — انفجار ستاره از محل کلیک (روی لینک‌ها و دکمه‌ها):
-   ۱۰ ستاره در حقه به بیرون پرتاب + یک ستاره درخشان وسط کلیک.
+   ۱۰ ستاره در حلقه به بیرون پرتاب + یک ستاره درخشان وسط کلیک.
    با prefers-reduced-motion اصلاً فعال نمی‌شود. */
 function initClickBurst() {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
