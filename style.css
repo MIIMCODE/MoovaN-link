@@ -250,13 +250,24 @@ h1 {
 }
 
 /* گرادیان رنگین‌کمانی از پالت رسمی آیکون روبیکا
-   (کهربایی→نارنجی→قرمز→بنفش→آبی→فیروزه‌ای→سبز) */
+   (کهربایی→نارنجی→قرمز→بنفش→آبی→فیروزه‌ای→سبز)
+   شناوری رنگ‌ها: گرادیان ۳ برابر بزرگ‌تر از دکمه است و آرام روی آن
+   می‌لغزد (۶ ثانیه، رفت و برگشت نرم) — بدون چشمک‌زدن و با احترام به
+   prefers-reduced-motion */
 .btn-rubika:hover {
     background: linear-gradient(45deg,
         #f0a818, #d86000, #d84848, #783078, #483078,
         #006090, #30a890, #78a818, #a8c000);
+    background-size: 300% 300%;
+    background-position: 0% 100%;
+    animation: rubika-float 6s ease-in-out infinite alternate;
     border-color: transparent;
     box-shadow: 0 10px 30px -12px rgba(120, 48, 120, 0.5);
+}
+
+@keyframes rubika-float {
+    from { background-position: 0% 100%; }
+    to { background-position: 100% 0%; }
 }
 
 /* فوکوس صفحه‌کلید — قابل مشاهده روی پس‌زمینه تیره */

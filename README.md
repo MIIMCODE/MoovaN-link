@@ -77,7 +77,9 @@ python3 -m http.server 8080
   glow, and no magnetic/gradient hover effects — by request.
 - Button hover: each button turns into its app color — Telegram `#2AABEE`,
   Instagram brand gradient, Rubika rainbow gradient built from the official
-  icon's palette (amber/orange/red/purple/blue/teal/green).
+  icon's palette (amber/orange/red/purple/blue/teal/green) whose colors
+  gently **float** across the button while hovered (a 300% gradient panning
+  over 6s, `prefers-reduced-motion` keeps it static).
 - Typography: self-hosted **SD-Golpayegani Grunge** (display/title) +
   **SD-Golpayegani Bold** (body, buttons, footer) as woff2 — works offline
   and where Google Fonts is unreachable.
