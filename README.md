@@ -85,8 +85,8 @@ python3 -m http.server 8080
   plane noses up (lifts to −14°, settles at −6°), the Instagram camera
   does a quick shutter jiggle, and the Rubika hexagon rotates 30°; each
   eases back on hover exit. Reduced-motion users get static end poses.
-- Click burst: pressing any link or button emits an exact copy of the
-  video reference — **8 evenly spaced white rays (45°)** flash at the
+- Click burst: **any click anywhere on the site** emits an exact copy of
+  the video reference — **8 evenly spaced white rays (45°)** flash at the
   pointer, then move outward, shorten into a dot-ring and fade in
   ~0.33s (transform/opacity only, cleaned up after play; skipped
   entirely under `prefers-reduced-motion`). On desktop, plain clicks on
@@ -97,6 +97,11 @@ python3 -m http.server 8080
   falling back to same-tab navigation if blocked). Ctrl/Cmd/Shift-clicks
   and touch devices keep fully native behavior (deep links to apps
   preserved).
+- Click jokes: clicking anywhere **other than the main buttons/links**
+  pops a speech-bubble next to the pointer with a **random funny
+  Persian line** (12-joke pool, single instance at a time, clamped to
+  the viewport, auto-fades after ~2.6s; `role="status"` for screen
+  readers, no pointer capture, static under reduced-motion).
 - Typography: self-hosted **SD-Golpayegani Grunge** (display/title) +
   **SD-Golpayegani Bold** (body, buttons, footer) as woff2 — works offline
   and where Google Fonts is unreachable.
