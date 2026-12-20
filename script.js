@@ -41,6 +41,12 @@ function initClickBurst() {
 
     const STARS = 10;
 
+    // نوع ورودیِ آخرین فشار — فقط کلیک موس تأخیر می‌خورد؛ لمس بومی می‌ماند
+    let lastPointerType = null;
+    document.addEventListener('pointerdown', (e) => {
+        lastPointerType = e.pointerType;
+    }, { capture: true, passive: true });
+
     document.addEventListener('click', (event) => {
         const el = event.target;
         const target = el && typeof el.closest === 'function' ? el.closest('a, button') : null;
@@ -78,35 +84,37 @@ function initClickBurst() {
         document.body.appendChild(host);
         window.setTimeout(() => host.remove(), 950);
 
-        /* لینک‌های _blank با کلیک ساده: تب جدید همین حالا (در پس‌زمینه)
-           باز می‌شود و فوکوس تا پایان انفجار همین‌جاست؛ بعد کاربر به تب
-           جدید می‌رود. بدون این، تب بلافاصله جلو می‌آید و ستاره‌ها را
-           هیچ‌کس نمی‌بیند. کلیک با Ctrl/Cmd/Shift رفتار بومی خودش را
-           دارد. اگر window.open شکست بخورد، رفتار بومی لینک دست‌نخورده
-           می‌ماند (لینک همیشه باز می‌شود). */
+        /* لینک‌های _blank با کلیک سادهٔ موس (یا کیبورد روی دسکتاپ):
+           تا پایان انفجار هیچ تبی ساخته نمی‌شود تا هیچ‌چیز نتواند
+           فوکوس را بدزدد و ستاره‌ها حتماً دیده شوند؛ بعد لینک باز
+           می‌شود. window.open داخل بازهٔ فعال بودن کاربر (۵ ثانیه
+           پس از کلیک) اجرا می‌شود؛ اگر مسدود شد، لینک در همان تب
+           باز می‌شود تا هرگز نشکند. کلیک با Ctrl/Cmd/Shift و لمس،
+           رفتار بومی خودشان را دارند تا باز شدن مستقیم اپلیکیشن‌ها
+           حفظ شود. */
+        const viaMouse = lastPointerType === 'mouse';
+        const viaKeyboard = event.detail === 0 &&
+            window.matchMedia('(hover: hover) and (pointer: fine)').matches;
         const isPlainBlank = target.tagName === 'A' && target.target === '_blank' &&
-            !event.ctrlKey && !event.metaKey && !event.shiftKey;
+            !event.ctrlKey && !event.metaKey && !event.shiftKey &&
+            (viaMouse || viaKeyboard);
         if (isPlainBlank) {
-            let win = null;
-            try {
-                win = window.open(target.href, '_blank');
-            } catch (err) {
-                win = null;
-            }
-            if (win) {
-                event.preventDefault();
-                try { win.opener = null; } catch (err) { /* noop */ }
+            event.preventDefault();
+            const url = target.href;
+            window.setTimeout(() => {
+                let win = null;
                 try {
-                    win.blur();
-                    window.focus();
-                } catch (err) { /* noop */ }
-                window.setTimeout(() => {
-                    try { window.focus(); } catch (err) { /* noop */ }
-                }, 0);
-                window.setTimeout(() => {
-                    try { win.focus(); } catch (err) { /* noop */ }
-                }, 760);
-            }
+                    win = window.open(url, '_blank');
+                } catch (err) {
+                    win = null;
+                }
+                if (win) {
+                    try { win.opener = null; } catch (err) { /* noop */ }
+                } else {
+                    // مسدود شد — در همان تب باز شود تا لینک از دست نرود
+                    window.location.href = url;
+                }
+            }, 760);
         }
     });
 }

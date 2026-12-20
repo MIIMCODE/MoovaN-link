@@ -88,11 +88,14 @@ python3 -m http.server 8080
 - Click burst: pressing any link or button emits a small starburst from
   the pointer — a ring of 10 cream sparkles flying outward plus a white
   8-ray flash at the center (~0.6s, transform/opacity only, cleaned up
-  after play; skipped entirely under `prefers-reduced-motion`). Plain
-  clicks on the `_blank` links open the tab in the background first and
-  hold focus until the burst finishes (~0.76s) so the stars are actually
-  seen, then jump to the already-loading tab; Ctrl/Cmd/Shift-clicks keep
-  their native behavior.
+  after play; skipped entirely under `prefers-reduced-motion`). On
+  desktop, plain clicks on the `_blank` links **delay the navigation
+  until the burst finishes (~0.76s)** — no new tab exists during the
+  animation, so nothing can steal focus and the stars are always seen;
+  the tab then opens (`window.open` inside the user-activation window,
+  falling back to same-tab navigation if blocked). Ctrl/Cmd/Shift-clicks
+  and touch devices keep fully native behavior (deep links to apps
+  preserved).
 - Typography: self-hosted **SD-Golpayegani Grunge** (display/title) +
   **SD-Golpayegani Bold** (body, buttons, footer) as woff2 — works offline
   and where Google Fonts is unreachable.
