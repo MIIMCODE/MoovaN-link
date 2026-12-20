@@ -365,6 +365,47 @@ h1 {
     }
 }
 
+/* دیالوگ‌های طنز — کنار نقطهٔ کلیک در جاهای غیر از دکمه‌ها:
+   حباب کوچک RTL با بافت کارت؛ فقط transform/opacity؛
+   انیمیشنِ خروج با کلاس .click-joke-out (در script.js) */
+.click-joke {
+    position: fixed;
+    left: var(--jx);
+    top: var(--jy);
+    z-index: 110;
+    max-width: min(300px, calc(100vw - 24px));
+    padding: 10px 16px;
+    background: rgba(30, 25, 20, 0.94);
+    border: 1px solid rgba(242, 230, 211, 0.28);
+    border-radius: 14px 14px 4px 14px;
+    color: var(--primary-color);
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    line-height: 1.8;
+    direction: rtl;
+    text-align: right;
+    pointer-events: none;
+    user-select: none;
+    box-shadow:
+        0 12px 32px rgba(0, 0, 0, 0.55),
+        0 0 24px rgba(242, 230, 211, 0.06);
+    animation: joke-in 0.25s ease both;
+}
+
+.click-joke-out {
+    animation: joke-out 0.3s ease both;
+}
+
+@keyframes joke-in {
+    from { transform: translateY(8px) scale(0.94); opacity: 0; }
+    to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@keyframes joke-out {
+    from { transform: translateY(0) scale(1); opacity: 1; }
+    to { transform: translateY(-6px) scale(0.97); opacity: 0; }
+}
+
 /* فوکوس صفحه‌کلید — قابل مشاهده روی پس‌زمینه تیره */
 .social-btn:focus-visible {
     outline: 2px solid var(--primary-color);

@@ -20,6 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
     applyLink('btn-rubika', RUBIKA_URL);
 
     initClickBurst();
+    initSiteJokes();
     initParticles();
 });
 
@@ -32,7 +33,7 @@ function applyLink(elementId, url) {
     }
 }
 
-/* افکت کلیک — انفجار اشعه از محل کلیک (روی لینک‌ها و دکمه‌ها):
+/* افکت کلیک — انفجار اشعه از محل کلیک (روی کل سایت):
    ۸ اشعهٔ سفیدِ مساوی (کپی دقیق رفرنس ویدیویی): فلش مرکزی در لحظهٔ
    کلیک، سپس بیرون‌رفت و کوتاه‌شدن اشعه‌ها و محو در ~۳۳۰ms.
    با prefers-reduced-motion اصلاً فعال نمی‌شود. */
@@ -51,19 +52,25 @@ function initClickBurst() {
     document.addEventListener('click', (event) => {
         const el = event.target;
         const target = el && typeof el.closest === 'function' ? el.closest('a, button') : null;
-        if (!target) return;
 
         let x = event.clientX;
         let y = event.clientY;
         if (event.detail === 0) {
-            // فعال‌سازی با کیبورد (Enter/Space) — وسط المان
-            const rect = target.getBoundingClientRect();
-            x = rect.left + rect.width / 2;
-            y = rect.top + rect.height / 2;
+            // فعال‌سازی با کیبورد (Enter/Space) — وسط المان یا وسط صفحه
+            if (target) {
+                const rect = target.getBoundingClientRect();
+                x = rect.left + rect.width / 2;
+                y = rect.top + rect.height / 2;
+            } else {
+                x = window.innerWidth / 2;
+                y = window.innerHeight / 2;
+            }
         }
 
+        // انفجار اشعه‌ها روی هر کلیکی در سایت
         const host = document.createElement('span');
         host.className = 'click-burst';
+        host.setAttribute('aria-hidden', 'true');
         host.style.setProperty('--bx', x + 'px');
         host.style.setProperty('--by', y + 'px');
 
@@ -77,6 +84,8 @@ function initClickBurst() {
 
         document.body.appendChild(host);
         window.setTimeout(() => host.remove(), 430);
+
+        if (!target) return;
 
         /* لینک‌های _blank با کلیک سادهٔ موس (یا کیبورد روی دسکتاپ):
            تا پایان انفجار هیچ تبی ساخته نمی‌شود تا هیچ‌چیز نتواند
@@ -110,6 +119,68 @@ function initClickBurst() {
                 }
             }, 760);
         }
+    });
+}
+
+/* دیالوگ‌های طنز — وقتی جز دکمه‌های اصلی روی سایت کلیک شود،
+   یک جملهٔ فان تصادفی کنار همان نقطه نشان داده می‌شود.
+   فقط transform/opacity؛ تک‌مثالی (کلیک بعدی قبلی را جایگزین می‌کند)؛
+   با prefers-reduced-motion بدون انیمیشن نمایش داده می‌شود. */
+function initSiteJokes() {
+    const JOKES = [
+        'اینجا چیزی نیست... فقط یه متن که میگه هیچی نیست!',
+        'کلیکت خورد، ولی اینجا خبری نیست. دنبال چی می‌گشتی؟',
+        'اینجا می‌تونست یه لینک باشه... ولی نبود!',
+        'دکمه‌ها رو امتحان کن؛ اونا جواب میدن، ما نه!',
+        'این نقطه از سایت هنوز شهرت پیدا نکرده!',
+        'یه کلیک دیگه بزن، شاید سورپرایز باشه... نبود، نگفتم؟',
+        'تو عاشق کلیک‌کردنه‌ای، ما عاشق دکمه‌ها. رابطه‌مون پیچیده‌ست!',
+        'ببخشید، اینجا فقط دکمه‌ها کار می‌کنن؛ اونا مسئولیت‌پذیرن!',
+        'شاید لینک بعدی... نه، باز همینجایی!',
+        'خودت رو پیدا کن، اینجا که گم نشدی!',
+        'این کلیک بابت هزینه‌های سایت بود، ممنون!',
+        'صبر کن، دارم شوخیتو می‌فهمم... آفرین، فهمیدم!',
+    ];
+
+    let outTimer = null;
+    let goneTimer = null;
+
+    document.addEventListener('click', (event) => {
+        const el = event.target;
+        // روی دکمه/لینک‌ها دیالوگ نداریم — رفتار حرفه‌ای خودشان را دارند
+        if (el && typeof el.closest === 'function' && el.closest('a, button')) return;
+
+        const old = document.querySelector('.click-joke');
+        if (old) old.remove();
+        window.clearTimeout(outTimer);
+        window.clearTimeout(goneTimer);
+
+        const x = event.clientX || window.innerWidth / 2;
+        const y = event.clientY || window.innerHeight / 2;
+
+        const joke = document.createElement('span');
+        joke.className = 'click-joke';
+        joke.setAttribute('role', 'status');
+        joke.textContent = JOKES[Math.floor(Math.random() * JOKES.length)];
+        joke.style.setProperty('--jx', x + 'px');
+        joke.style.setProperty('--jy', y + 'px');
+        document.body.appendChild(joke);
+
+        // جاگیری داخل دیدگاه (لبه‌ها را رعایت کن)
+        const rect = joke.getBoundingClientRect();
+        let left = x + 14;
+        if (left + rect.width > window.innerWidth - 12) left = x - 14 - rect.width;
+        if (left < 12) left = 12;
+        let top = y + 18;
+        if (top + rect.height > window.innerHeight - 12) top = y - 18 - rect.height;
+        if (top < 12) top = 12;
+        joke.style.setProperty('--jx', left + 'px');
+        joke.style.setProperty('--jy', top + 'px');
+
+        outTimer = window.setTimeout(() => {
+            joke.classList.add('click-joke-out');
+            goneTimer = window.setTimeout(() => joke.remove(), 300);
+        }, 2600);
     });
 }
 
