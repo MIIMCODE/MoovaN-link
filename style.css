@@ -317,11 +317,13 @@ h1 {
     100% { transform: rotate(30deg); }
 }
 
-/* افکت کلیک — انفجار ستاره از محل کلیک موس:
-   ۱۰ ستاره کرمی در حلقه به بیرون پرتاب می‌شوند + یک ستاره هشت‌پر
-   سفید وسط کلیک می‌درخشد. فقط transform/opacity (بدون تأثیر روی
-   چیدمان)؛ ~۰٫۶ ثانیه و بعد حذف می‌شود. با prefers-reduced-motion
-   اصلاً ساخته نمی‌شود (در script.js) */
+/* افکت کلیک — کپی دقیق رفرنس ویدیویی (رفرنس کلیک سایت.mp4):
+   ۸ اشعهٔ سفیدِ مساوی (هر ۴۵°) از زیر نوک ماوس: در لحظهٔ کلیک
+   فلش سفیدِ مرکزی کامل دیده می‌شود (نور خالص تا شعاع ~۵px)، سپس
+   اشعه‌ها به بیرون می‌روند، کوتاه می‌شوند و مثل حلقه‌ای از نقطه
+   در ~۳۳۰ms محو می‌شوند — درست مانند رفرنس. فقط transform/opacity
+   (بدون تأثیر روی چیدمان). با prefers-reduced-motion اصلاً ساخته
+   نمی‌شود (در script.js) */
 .click-burst {
     position: fixed;
     left: var(--bx);
@@ -332,44 +334,35 @@ h1 {
     pointer-events: none;
 }
 
-.burst-star,
-.burst-core {
+.burst-ray {
     position: absolute;
-    left: 0;
-    top: 0;
+    left: -1.25px;
+    top: -11px;
     display: block;
+    width: 2.5px;
+    height: 11px;
+    border-radius: 2px;
+    background: linear-gradient(to top,
+        #ffffff 0%,
+        #ffffff 42%,
+        rgba(255, 255, 255, 0.12) 100%);
+    transform-origin: 50% 100%;
+    transform: rotate(var(--a));
+    animation: burst-ray-fly 0.33s cubic-bezier(0.2, 0.6, 0.3, 1) both;
 }
 
-.burst-star {
-    width: 9px;
-    height: 9px;
-    margin: -4.5px 0 0 -4.5px;
-    background: var(--primary-color);
-    clip-path: polygon(50% 0%, 55.7% 44.3%, 100% 50%, 55.7% 55.7%, 50% 100%, 44.3% 55.7%, 0% 50%, 44.3% 44.3%);
-    animation: burst-star-fly 0.62s cubic-bezier(0.2, 0.8, 0.3, 1) both;
-}
-
-.burst-core {
-    width: 20px;
-    height: 20px;
-    margin: -10px 0 0 -10px;
-    background: #ffffff;
-    clip-path: polygon(50% 0%, 55.7% 36.1%, 85.4% 14.6%, 63.9% 44.3%, 100% 50%, 63.9% 55.7%, 85.4% 85.4%, 55.7% 63.9%, 50% 100%, 44.3% 63.9%, 14.6% 85.4%, 36.1% 55.7%, 0% 50%, 36.1% 44.3%, 14.6% 14.6%, 44.3% 36.1%);
-    animation: burst-core-pop 0.5s ease-out both;
-}
-
-@keyframes burst-star-fly {
-    0% { transform: rotate(var(--a)) translateX(var(--r0)) scale(0.2); opacity: 0; }
-    20% { opacity: 1; }
-    75% { opacity: 1; }
-    100% { transform: rotate(var(--a)) translateX(var(--r1)) scale(0.9); opacity: 0; }
-}
-
-@keyframes burst-core-pop {
-    0% { transform: scale(0.2); opacity: 0; }
-    35% { transform: scale(1.15); opacity: 1; }
-    65% { transform: scale(0.95); opacity: 1; }
-    100% { transform: scale(1.05); opacity: 0; }
+@keyframes burst-ray-fly {
+    0% {
+        transform: rotate(var(--a)) translateY(0) scaleY(1);
+        opacity: 1;
+    }
+    78% {
+        opacity: 1;
+    }
+    100% {
+        transform: rotate(var(--a)) translateY(-14px) scaleY(0.1);
+        opacity: 0;
+    }
 }
 
 /* فوکوس صفحه‌کلید — قابل مشاهده روی پس‌زمینه تیره */

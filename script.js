@@ -32,14 +32,15 @@ function applyLink(elementId, url) {
     }
 }
 
-/* افکت کلیک — انفجار ستاره از محل کلیک (روی لینک‌ها و دکمه‌ها):
-   ۱۰ ستاره در حلقه به بیرون پرتاب + یک ستاره درخشان وسط کلیک.
+/* افکت کلیک — انفجار اشعه از محل کلیک (روی لینک‌ها و دکمه‌ها):
+   ۸ اشعهٔ سفیدِ مساوی (کپی دقیق رفرنس ویدیویی): فلش مرکزی در لحظهٔ
+   کلیک، سپس بیرون‌رفت و کوتاه‌شدن اشعه‌ها و محو در ~۳۳۰ms.
    با prefers-reduced-motion اصلاً فعال نمی‌شود. */
 function initClickBurst() {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (reduceMotion.matches) return;
 
-    const STARS = 10;
+    const RAYS = 8;
 
     // نوع ورودیِ آخرین فشار — فقط کلیک موس تأخیر می‌خورد؛ لمس بومی می‌ماند
     let lastPointerType = null;
@@ -66,27 +67,20 @@ function initClickBurst() {
         host.style.setProperty('--bx', x + 'px');
         host.style.setProperty('--by', y + 'px');
 
-        const core = document.createElement('i');
-        core.className = 'burst-core';
-        host.appendChild(core);
-
-        for (let i = 0; i < STARS; i++) {
-            const star = document.createElement('i');
-            star.className = 'burst-star';
-            const angle = (i * 360) / STARS + (Math.random() * 16 - 8);
-            star.style.setProperty('--a', angle.toFixed(1) + 'deg');
-            star.style.setProperty('--r0', (12 + Math.random() * 6).toFixed(1) + 'px');
-            star.style.setProperty('--r1', (34 + Math.random() * 26).toFixed(1) + 'px');
-            star.style.animationDelay = (Math.random() * 90).toFixed(0) + 'ms';
-            host.appendChild(star);
+        for (let i = 0; i < RAYS; i++) {
+            const ray = document.createElement('i');
+            ray.className = 'burst-ray';
+            // ۸ اشعهٔ مساوی، دقیقاً مثل رفرنس — بدون تصادفی‌بودن
+            ray.style.setProperty('--a', (i * (360 / RAYS)).toFixed(1) + 'deg');
+            host.appendChild(ray);
         }
 
         document.body.appendChild(host);
-        window.setTimeout(() => host.remove(), 950);
+        window.setTimeout(() => host.remove(), 430);
 
         /* لینک‌های _blank با کلیک سادهٔ موس (یا کیبورد روی دسکتاپ):
            تا پایان انفجار هیچ تبی ساخته نمی‌شود تا هیچ‌چیز نتواند
-           فوکوس را بدزدد و ستاره‌ها حتماً دیده شوند؛ بعد لینک باز
+           فوکوس را بدزدد و افکت کلیک حتماً دیده شود؛ بعد لینک باز
            می‌شود. window.open داخل بازهٔ فعال بودن کاربر (۵ ثانیه
            پس از کلیک) اجرا می‌شود؛ اگر مسدود شد، لینک در همان تب
            باز می‌شود تا هرگز نشکند. کلیک با Ctrl/Cmd/Shift و لمس،

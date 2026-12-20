@@ -85,13 +85,14 @@ python3 -m http.server 8080
   plane noses up (lifts to −14°, settles at −6°), the Instagram camera
   does a quick shutter jiggle, and the Rubika hexagon rotates 30°; each
   eases back on hover exit. Reduced-motion users get static end poses.
-- Click burst: pressing any link or button emits a small starburst from
-  the pointer — a ring of 10 cream sparkles flying outward plus a white
-  8-ray flash at the center (~0.6s, transform/opacity only, cleaned up
-  after play; skipped entirely under `prefers-reduced-motion`). On
-  desktop, plain clicks on the `_blank` links **delay the navigation
-  until the burst finishes (~0.76s)** — no new tab exists during the
-  animation, so nothing can steal focus and the stars are always seen;
+- Click burst: pressing any link or button emits an exact copy of the
+  video reference — **8 evenly spaced white rays (45°)** flash at the
+  pointer, then move outward, shorten into a dot-ring and fade in
+  ~0.33s (transform/opacity only, cleaned up after play; skipped
+  entirely under `prefers-reduced-motion`). On desktop, plain clicks on
+  the `_blank` links **delay the navigation until after the burst
+  (~0.76s)** — no new tab exists during the animation, so nothing can
+  steal focus and the burst is always seen;
   the tab then opens (`window.open` inside the user-activation window,
   falling back to same-tab navigation if blocked). Ctrl/Cmd/Shift-clicks
   and touch devices keep fully native behavior (deep links to apps
