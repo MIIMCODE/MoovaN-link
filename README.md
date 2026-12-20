@@ -88,7 +88,11 @@ python3 -m http.server 8080
 - Click burst: pressing any link or button emits a small starburst from
   the pointer — a ring of 10 cream sparkles flying outward plus a white
   8-ray flash at the center (~0.6s, transform/opacity only, cleaned up
-  after play; skipped entirely under `prefers-reduced-motion`).
+  after play; skipped entirely under `prefers-reduced-motion`). Plain
+  clicks on the `_blank` links open the tab in the background first and
+  hold focus until the burst finishes (~0.76s) so the stars are actually
+  seen, then jump to the already-loading tab; Ctrl/Cmd/Shift-clicks keep
+  their native behavior.
 - Typography: self-hosted **SD-Golpayegani Grunge** (display/title) +
   **SD-Golpayegani Bold** (body, buttons, footer) as woff2 — works offline
   and where Google Fonts is unreachable.
