@@ -77,6 +77,37 @@ function initClickBurst() {
 
         document.body.appendChild(host);
         window.setTimeout(() => host.remove(), 950);
+
+        /* لینک‌های _blank با کلیک ساده: تب جدید همین حالا (در پس‌زمینه)
+           باز می‌شود و فوکوس تا پایان انفجار همین‌جاست؛ بعد کاربر به تب
+           جدید می‌رود. بدون این، تب بلافاصله جلو می‌آید و ستاره‌ها را
+           هیچ‌کس نمی‌بیند. کلیک با Ctrl/Cmd/Shift رفتار بومی خودش را
+           دارد. اگر window.open شکست بخورد، رفتار بومی لینک دست‌نخورده
+           می‌ماند (لینک همیشه باز می‌شود). */
+        const isPlainBlank = target.tagName === 'A' && target.target === '_blank' &&
+            !event.ctrlKey && !event.metaKey && !event.shiftKey;
+        if (isPlainBlank) {
+            let win = null;
+            try {
+                win = window.open(target.href, '_blank');
+            } catch (err) {
+                win = null;
+            }
+            if (win) {
+                event.preventDefault();
+                try { win.opener = null; } catch (err) { /* noop */ }
+                try {
+                    win.blur();
+                    window.focus();
+                } catch (err) { /* noop */ }
+                window.setTimeout(() => {
+                    try { window.focus(); } catch (err) { /* noop */ }
+                }, 0);
+                window.setTimeout(() => {
+                    try { win.focus(); } catch (err) { /* noop */ }
+                }, 760);
+            }
+        }
     });
 }
 
