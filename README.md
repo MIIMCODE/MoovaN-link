@@ -19,6 +19,8 @@ buttons that change to their app color on hover.
 ├── style.css                   # design system, effects, responsive rules
 ├── script.js                   # ← social URL configuration lives here
 ├── assets/
+│   ├── audio/
+│   │   └── moovan-voice.mp3    # click sound: channel-name voice (0.6s, ~8 KB)
 │   ├── moovan-logo.png         # original MOOVAN logo (fallback)
 │   ├── moovan-logo.webp        # optimized logo (primary, ~36 KB)
 │   ├── rubika-icon.svg         # Rubika hexagon (user logo traced to SVG, white)
@@ -102,6 +104,16 @@ python3 -m http.server 8080
   Persian line** (12-joke pool, single instance at a time, clamped to
   the viewport, auto-fades after ~2.6s; `role="status"` for screen
   readers, no pointer capture, static under reduced-motion).
+- Button sound: clicking any social button plays the recorded
+  channel-name voice (`assets/audio/moovan-voice.mp3` — the original
+  `مووان.wav` trimmed of its ~1.4s of silence on both sides and
+  loudness-normalised to a 0.6s MP3, so it finishes just before the
+  delayed desktop tab opens). Playback starts only inside the click
+  handler (no autoplay), restarts from the beginning on repeat clicks,
+  is preloaded so it starts instantly, and never blocks navigation if
+  the file fails. A floating speaker toggle (bottom-left, persisted in
+  `localStorage`) mutes it; the clicked button shows a small animated
+  equalizer while playing.
 - Typography: self-hosted **SD-Golpayegani Grunge** (display/title) +
   **SD-Golpayegani Bold** (body, buttons, footer) as woff2 — works offline
   and where Google Fonts is unreachable.

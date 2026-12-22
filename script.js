@@ -11,6 +11,13 @@ const TELEGRAM_URL = "https://t.me/moovanclub";            // ← کانال ت�
 const INSTAGRAM_URL = "https://www.instagram.com/moovantext/"; // ← صفحه اینستاگرام مووان
 const RUBIKA_URL = "https://rubika.ir/moovanclub";         // ← کانال روبیکا مووان
 
+/* صدای کلیک دکمه‌ها — فایل ضبط‌شدهٔ اسم کانال (مووان.wav) به‌صورت
+   برش‌خورده و نرمال‌شده به MP3 سبک (۰٫۶ ثانیه، ~۸ کیلوبایت) تبدیل
+   شده تا هنگام کلیک روی هر دکمهٔ شبکه‌های اجتماعی فوراً پخش شود.
+   برای تعویض صدا، فایل را با همین نام/مسیر جایگزین کنید. */
+const MOOVAN_VOICE_SRC = "assets/audio/moovan-voice.mp3";
+const SOUND_ENABLED_KEY = "moovan:sound-enabled"; // ← انتخاب روشن/خاموش کاربر
+
 /* --------------------------------------------------------------------------
    اعمال لینک‌ها + شروع افکت‌ها وقتی DOM آماده است.
 --------------------------------------------------------------------------- */
@@ -21,6 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     initClickBurst();
     initSiteJokes();
+    initButtonSound();
     initParticles();
 });
 
@@ -181,6 +189,74 @@ function initSiteJokes() {
             joke.classList.add('click-joke-out');
             goneTimer = window.setTimeout(() => joke.remove(), 300);
         }, 2600);
+    });
+}
+
+/* صدای کلیک دکمه‌ها — کلیک روی هر دکمهٔ شبکه‌های اجتماعی، صدای
+   اسم کانال را از همان لحظهٔ کلیک پخش می‌کند:
+   - فقط داخل هندلر کلیک (فعّال‌سازی کاربر) — هرگز autoplay نمی‌شود.
+   - کلیک دوباره از اول پخش می‌کند؛ هم‌زمانی دو پخش نداریم.
+   - فایل از قبل preload شده، پس پخش بدون تأخیر شروع می‌شود.
+   - خطای بارگذاری/پخش هرگز مانع باز شدن لینک نمی‌شود.
+   - دکمهٔ شناور پایینِ صفحه صدا را خاموش/روشن می‌کند و انتخاب
+     در localStorage می‌ماند. روی دکمهٔ در حال پخش، نشانگر موج
+     (کلاس .is-playing) دیده می‌شود تا کاربر بفهمد صدا دارد می‌آید. */
+function initButtonSound() {
+    const audio = document.getElementById('moovan-voice');
+    if (!audio) return;
+
+    if (typeof MOOVAN_VOICE_SRC === 'string' && MOOVAN_VOICE_SRC &&
+        audio.getAttribute('src') !== MOOVAN_VOICE_SRC) {
+        audio.setAttribute('src', MOOVAN_VOICE_SRC);
+    }
+    audio.preload = 'auto';
+    audio.volume = 1;
+
+    let soundEnabled = true;
+    try {
+        soundEnabled = localStorage.getItem(SOUND_ENABLED_KEY) !== 'false';
+    } catch (err) { /* حافظهٔ محلی در دسترس نیست — پیش‌فرض روشن */ }
+
+    const toggle = document.getElementById('sound-toggle');
+    const setSoundEnabled = (enabled, persist = true) => {
+        soundEnabled = enabled;
+        if (persist) {
+            try { localStorage.setItem(SOUND_ENABLED_KEY, String(enabled)); } catch (err) { /* noop */ }
+        }
+        if (toggle) {
+            toggle.classList.toggle('is-muted', !enabled);
+            toggle.setAttribute('aria-pressed', String(enabled));
+            toggle.setAttribute('aria-label', enabled
+                ? 'صدای کلیک دکمه‌ها: روشن — برای خاموش کردن کلیک کنید'
+                : 'صدای کلیک دکمه‌ها: خاموش — برای روشن کردن کلیک کنید');
+        }
+        if (!enabled) audio.pause();
+    };
+    if (toggle) {
+        setSoundEnabled(soundEnabled, false); // فقط ظاهر دکمه، بدون نوشتن دوباره
+        toggle.addEventListener('click', () => setSoundEnabled(!soundEnabled));
+    }
+
+    const buttons = Array.from(document.querySelectorAll('.social-btn'));
+    const stopMarking = () => buttons.forEach((b) => b.classList.remove('is-playing'));
+    audio.addEventListener('ended', stopMarking);
+    audio.addEventListener('pause', stopMarking);
+    audio.addEventListener('error', stopMarking);
+
+    buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            if (!soundEnabled) return;
+            try {
+                audio.currentTime = 0; // کلیک دوباره = از اول
+                buttons.forEach((b) => b.classList.toggle('is-playing', b === btn));
+                const playing = audio.play();
+                if (playing && typeof playing.catch === 'function') {
+                    playing.catch(stopMarking); // مسدود/ناموفق — فقط نشانگر را بردار
+                }
+            } catch (err) {
+                stopMarking();
+            }
+        });
     });
 }
 
